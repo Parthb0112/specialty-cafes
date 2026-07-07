@@ -1,0 +1,100 @@
+/* Custom Stylesheet for Nord Brew */
+
+/* Steam Animation keyframes */
+@keyframes steam-rise {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+    transform: translateY(4px) scaleX(0.9);
+  }
+  15% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-10px) scaleX(1.1);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+    transform: translateY(-25px) scaleX(1.3);
+  }
+}
+
+.steam-line-1 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: steam-rise 5s infinite linear;
+}
+
+.steam-line-2 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: steam-rise 6s infinite linear;
+  animation-delay: 1.5s;
+}
+
+.steam-line-3 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: steam-rise 4.5s infinite linear;
+  animation-delay: 3s;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 161, 148, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 161, 148, 0.7);
+}
+
+/* Active Menu Tab State */
+.menu-tab.active {
+  border-bottom: 2px solid #8CA194;
+  color: #2D3130 !important;
+}
+.dark .menu-tab.active {
+  color: #F7F7F6 !important;
+  border-bottom: 2px solid #8CA194;
+}
+
+/* Quiz Options Selected State */
+.quiz-option.selected {
+  border-color: #8CA194;
+  background-color: rgba(140, 161, 148, 0.08);
+}
+.quiz-option.selected i {
+  opacity: 1;
+}
+
+/* Form validation styling */
+input:invalid.touched, select:invalid.touched, textarea:invalid.touched {
+  border-color: #ef4444;
+}
+input:invalid.touched + .error-msg, select:invalid.touched + .error-msg, textarea:invalid.touched + .error-msg {
+  opacity: 1;
+}
+
+/* Fade In Animations */
+.hero-text-reveal {
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

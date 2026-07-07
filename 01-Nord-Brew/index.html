@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nord Brew — Brewed with Simplicity</title>
+  <meta name="description" content="Experience the art of Scandinavian coffee. Clean roasts, minimal design, and warm Nordic hospitality in the heart of the city.">
+  
+  <!-- SEO Open Graph -->
+  <meta property="og:title" content="Nord Brew — Brewed with Simplicity">
+  <meta property="og:description" content="Experience the art of Scandinavian coffee. Clean roasts, minimal design, and warm Nordic hospitality.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            nord: {
+              lightBg: '#F7F7F6',
+              darkBg: '#181A1B',
+              accent: '#8CA194', /* Pale Sage */
+              accentDark: '#6B7F73',
+              slate: '#4E5351',
+              charcoal: '#2D3130',
+              cream: '#F4ECE1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- JSON-LD Local Business Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Nord Brew",
+      "image": "https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=800&q=80",
+      "telephone": "+45 88 88 88 88",
+      "url": "https://nordbrew.example.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Nørrebrogade 45",
+        "addressLocality": "Copenhagen",
+        "postalCode": "2200",
+        "addressCountry": "DK"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "07:30",
+        "closes": "18:00"
+      }
+    }
+  </script>
+</head>
+<body class="bg-nord-lightBg text-nord-charcoal dark:bg-nord-darkBg dark:text-nord-lightBg antialiased transition-colors duration-300 font-sans">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-nord-accent z-50 transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed inset-0 bg-nord-lightBg dark:bg-nord-darkBg z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-12 h-12 border-2 border-nord-accent/20 border-t-nord-accent rounded-full animate-spin mb-4"></div>
+    <span class="font-serif italic text-lg tracking-wider">Nord Brew</span>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="fixed bottom-6 right-6 left-6 md:left-auto md:w-96 bg-white dark:bg-nord-charcoal border border-nord-charcoal/10 dark:border-nord-slate/30 p-6 rounded-lg shadow-xl z-40 transform translate-y-20 opacity-0 transition-all duration-500 flex flex-col gap-4">
+    <p class="text-sm leading-relaxed text-nord-slate dark:text-nord-lightBg/80">We use cookies to elevate your browsing experience and analyze our website traffic. By clicking Accept, you consent to our use of cookies.</p>
+    <div class="flex gap-3 justify-end text-xs font-semibold uppercase tracking-wider">
+      <button id="declineCookies" class="px-4 py-2 text-nord-slate hover:text-nord-charcoal dark:text-nord-lightBg/60 dark:hover:text-white transition">Decline</button>
+      <button id="acceptCookies" class="px-5 py-2 bg-nord-charcoal text-white dark:bg-nord-lightBg dark:text-nord-darkBg hover:bg-nord-accent dark:hover:bg-nord-accent transition rounded">Accept</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="mainHeader" class="fixed top-0 w-full z-40 border-b border-transparent transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- SVG Logo Light & Dark -->
+        <svg class="w-8 h-8 text-nord-charcoal dark:text-nord-lightBg transition-transform group-hover:rotate-12 duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+          <path d="M6 2v3M10 2v3M14 2v3" />
+        </svg>
+        <span class="font-serif text-xl tracking-widest font-semibold">NORD BREW</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-widest text-nord-slate dark:text-nord-lightBg/80">
+        <a href="#about" class="hover:text-nord-accent transition">Our Story</a>
+        <a href="#menu" class="hover:text-nord-accent transition">Menu</a>
+        <a href="#quiz" class="hover:text-nord-accent transition">Brew Quiz</a>
+        <a href="#events" class="hover:text-nord-accent transition">Events</a>
+        <a href="#blog" class="hover:text-nord-accent transition">Journal</a>
+        <a href="#reservation" class="hover:text-nord-accent transition">Reservations</a>
+        <a href="#contact" class="hover:text-nord-accent transition">Contact</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="hidden lg:flex items-center gap-6">
+        <!-- Favorites Counter Indicator -->
+        <button id="viewFavoritesBtn" class="relative p-2 hover:text-nord-accent transition" title="Favorites">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="favCount" class="absolute -top-1 -right-1 bg-nord-accent text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-0 transition-transform">0</span>
+        </button>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2 hover:text-nord-accent transition" title="Toggle Theme">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+
+        <a href="#reservation" class="px-5 py-2.5 border border-nord-charcoal/20 hover:border-nord-accent text-xs font-semibold uppercase tracking-widest transition dark:border-nord-lightBg/20 dark:hover:border-nord-accent">Reserve Table</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-4 lg:hidden">
+        <button id="mobileFavBtn" class="relative p-2 text-nord-charcoal dark:text-nord-lightBg" title="Favorites">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="mobileFavCount" class="absolute -top-1 -right-1 bg-nord-accent text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-0">0</span>
+        </button>
+        <button id="mobileThemeToggle" class="p-2 text-nord-charcoal dark:text-nord-lightBg">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+        <button id="menuOpenBtn" class="p-2 text-nord-charcoal dark:text-nord-lightBg">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 bg-nord-lightBg dark:bg-nord-darkBg z-50 flex flex-col justify-between p-8 transform translate-x-full transition-transform duration-500 ease-out">
+    <div class="flex justify-between items-center">
+      <span class="font-serif text-xl tracking-widest font-semibold">NORD BREW</span>
+      <button id="menuCloseBtn" class="p-2"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    
+    <nav class="flex flex-col gap-6 text-xl font-serif text-left my-auto">
+      <a href="#about" class="mobile-link hover:text-nord-accent transition">Our Story</a>
+      <a href="#menu" class="mobile-link hover:text-nord-accent transition">Menu</a>
+      <a href="#quiz" class="mobile-link hover:text-nord-accent transition">Coffee Quiz</a>
+      <a href="#events" class="mobile-link hover:text-nord-accent transition">Events</a>
+      <a href="#blog" class="mobile-link hover:text-nord-accent transition">Journal</a>
+      <a href="#reservation" class="mobile-link hover:text-nord-accent transition">Reservations</a>
+      <a href="#contact" class="mobile-link hover:text-nord-accent transition">Contact</a>
+      <a href="#careers" class="mobile-link hover:text-nord-accent transition text-base font-sans uppercase tracking-widest">Careers</a>
+    </nav>
+
+    <div class="flex flex-col gap-4">
+      <a href="#reservation" class="w-full text-center py-4 bg-nord-charcoal text-white dark:bg-nord-lightBg dark:text-nord-darkBg text-xs font-semibold uppercase tracking-widest hover:bg-nord-accent dark:hover:bg-nord-accent transition rounded">Reserve Table</a>
+      <p class="text-xs text-center text-nord-slate dark:text-nord-lightBg/50">Nørrebrogade 45, Copenhagen • +45 88 88 88 88</p>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer Modal -->
+  <div id="favModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex justify-end">
+    <div class="w-full max-w-md bg-nord-lightBg dark:bg-nord-charcoal p-8 h-full shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center border-b border-nord-charcoal/10 dark:border-nord-slate/30 pb-4 mb-6">
+          <h3 class="font-serif text-xl font-semibold">Your Favorites</h3>
+          <button id="closeFavBtn" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="favItemsList" class="flex flex-col gap-4 overflow-y-auto max-h-[60vh]">
+          <!-- Dynamic Items Added Here -->
+          <p class="text-nord-slate dark:text-nord-lightBg/60 text-sm italic">You haven't saved any items yet. Tap the heart icons on our menu!</p>
+        </div>
+      </div>
+      <div class="border-t border-nord-charcoal/10 dark:border-nord-slate/30 pt-6">
+        <a href="#reservation" id="favReserveBtn" class="block w-full text-center py-3 bg-nord-accent hover:bg-nord-accentDark text-white text-xs font-semibold uppercase tracking-widest transition rounded">Book table to enjoy them</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Happy Hour Sticky Banner -->
+  <div class="bg-nord-cream dark:bg-nord-slate/20 py-3 text-center text-xs tracking-wider font-medium relative border-b border-nord-charcoal/5">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <span class="mx-auto flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-nord-accent"></i> <strong>Hygge Happy Hour:</strong> 15:00 - 17:00 Daily. 2-for-1 on Pour-Overs!</span>
+      <button onclick="this.parentElement.parentElement.remove()" class="p-1 hover:text-nord-accent"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen relative flex items-center pt-24 overflow-hidden">
+    <!-- Asymmetric background block -->
+    <div class="absolute right-0 top-0 w-full lg:w-1/2 h-full bg-nord-cream/40 dark:bg-nord-slate/10 -z-10 transition-colors"></div>
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Hero Text (Reveal Animation) -->
+      <div class="lg:col-span-6 flex flex-col items-start hero-text-reveal">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent mb-4 block">Est. 2021 • Copenhagen</span>
+        <h1 class="font-serif text-5xl md:text-7xl font-semibold leading-tight mb-6">
+          Brewed with <br><span class="italic text-nord-accent">Simplicity.</span>
+        </h1>
+        <p class="text-nord-slate dark:text-nord-lightBg/80 max-w-md leading-relaxed mb-8 text-sm md:text-base">
+          We believe in stripping away the noise. Clean organic beans, precise water temperatures, and slow-crafted pour-overs that connect you back to the present.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#menu" class="px-8 py-4 bg-nord-charcoal text-white hover:bg-nord-accent dark:bg-nord-lightBg dark:text-nord-darkBg dark:hover:bg-nord-accent transition text-xs font-semibold uppercase tracking-widest rounded shadow-sm">Explore Menu</a>
+          <a href="#quiz" class="px-8 py-4 border border-nord-charcoal/20 hover:border-nord-accent dark:border-nord-lightBg/20 dark:hover:border-nord-accent transition text-xs font-semibold uppercase tracking-widest rounded">Brew Matchmaker</a>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Visual -->
+      <div class="lg:col-span-6 relative flex justify-center">
+        <!-- Floating Elements -->
+        <div class="absolute -top-12 -left-12 w-24 h-24 bg-nord-accent/10 rounded-full blur-xl animate-pulse"></div>
+        
+        <!-- Main Image Container -->
+        <div class="relative w-full max-w-md aspect-[3/4] bg-white p-4 dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/30 shadow-2xl rounded-sm transform rotate-1 hover:rotate-0 transition-transform duration-500">
+          <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=800&q=80" alt="Nordic Pour Over Coffee" class="w-full h-full object-cover rounded-sm filter grayscale hover:grayscale-0 transition-all duration-700" loading="lazy">
+          
+          <!-- Interactive Steam SVG -->
+          <svg class="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-16 pointer-events-none stroke-nord-accent/50 fill-none" viewBox="0 0 100 100">
+            <path d="M30,80 Q35,60 25,40 T35,10" stroke-width="2" class="steam-line-1" />
+            <path d="M50,80 Q55,55 45,35 T55,10" stroke-width="2.5" class="steam-line-2" />
+            <path d="M70,80 Q75,60 65,40 T75,10" stroke-width="2" class="steam-line-3" />
+          </svg>
+        </div>
+
+        <!-- Floating coffee bean SVGs -->
+        <div class="absolute top-1/4 -right-6 animate-bounce" style="animation-duration: 6s;">
+          <svg class="w-6 h-6 text-nord-slate/40" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section id="about" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Collage of images -->
+      <div class="lg:col-span-6 grid grid-cols-12 gap-4">
+        <div class="col-span-8 aspect-[4/5] overflow-hidden bg-nord-cream rounded-sm shadow-md">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80" alt="Cafe interior" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-700" loading="lazy">
+        </div>
+        <div class="col-span-4 flex flex-col gap-4 justify-end">
+          <div class="aspect-square overflow-hidden bg-nord-cream rounded-sm shadow-md">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80" alt="Latte Art" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-700" loading="lazy">
+          </div>
+          <div class="aspect-[3/4] overflow-hidden bg-nord-cream rounded-sm shadow-md">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=400&q=80" alt="Barista roasting" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-700" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Story details -->
+      <div class="lg:col-span-6 flex flex-col items-start justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent mb-4">Our Philosophy</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-semibold mb-6">Designed to Slow Down.</h2>
+        <p class="text-nord-slate dark:text-nord-lightBg/80 leading-relaxed mb-6 text-sm">
+          Founded in Copenhagen, Nord Brew was born out of a desire to create a sanctuary of calm. We source single-origin specialty coffees directly from small micro-lots in East Africa and Central America, roasting them lightly to preserve their natural, tea-like floral and fruit characteristics.
+        </p>
+        <blockquote class="border-l-2 border-nord-accent pl-4 italic text-nord-slate dark:text-nord-lightBg/70 mb-8 text-sm max-w-md">
+          "Simplicity is not the lack of clutter, but the presence of clarity." — Astrid Lindgren
+        </blockquote>
+        
+        <!-- Chef Profile Spot -->
+        <div class="flex items-center gap-4 mt-4 border-t border-nord-charcoal/10 dark:border-nord-slate/30 pt-6 w-full">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=120&q=80" alt="Freja Lindstrom" class="w-14 h-14 rounded-full object-cover filter grayscale">
+          <div>
+            <h4 class="font-serif font-semibold text-base">Freja Lindström</h4>
+            <p class="text-xs text-nord-accent uppercase tracking-wider font-semibold">Head Roaster & Co-Founder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Counters (Animated on Scroll) -->
+  <section class="bg-nord-cream/30 dark:bg-nord-slate/5 border-y border-nord-charcoal/5 py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-semibold text-nord-charcoal dark:text-white" id="stat-cups" data-target="14200">0</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-nord-accent mt-2">Cups Brewed Daily</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-semibold text-nord-charcoal dark:text-white" id="stat-beans" data-target="12">0</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-nord-accent mt-2">Single Origins Sourced</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-semibold text-nord-charcoal dark:text-white" id="stat-score" data-target="92">0</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-nord-accent mt-2">Avg Cupping Score</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-semibold text-nord-charcoal dark:text-white" id="stat-roasts" data-target="3">0</span>
+        <span class="text-[10px] uppercase tracking-widest font-bold text-nord-accent mt-2">Roast Batches/Week</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">The Nord Standard</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2">Uncompromising Principles</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="flex flex-col items-start border-l border-nord-charcoal/10 dark:border-nord-slate/30 pl-6 hover:border-nord-accent transition-colors duration-300">
+          <i data-lucide="leaf" class="w-8 h-8 text-nord-accent mb-4"></i>
+          <h3 class="font-serif text-lg font-semibold mb-2">Organic & Sustainable</h3>
+          <p class="text-sm text-nord-slate dark:text-nord-lightBg/70 leading-relaxed">
+            100% certified organic beans. We trace our supply chain down to the individual farmer, ensuring fair wages and climate-conscious cultivation.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l border-nord-charcoal/10 dark:border-nord-slate/30 pl-6 hover:border-nord-accent transition-colors duration-300">
+          <i data-lucide="sparkles" class="w-8 h-8 text-nord-accent mb-4"></i>
+          <h3 class="font-serif text-lg font-semibold mb-2">Micro-Lot Roasting</h3>
+          <p class="text-sm text-nord-slate dark:text-nord-lightBg/70 leading-relaxed">
+            Roasted in small 5kg batches, custom profiling every harvest to extract delicate tasting notes of citrus, elderflower, and stone fruit.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l border-nord-charcoal/10 dark:border-nord-slate/30 pl-6 hover:border-nord-accent transition-colors duration-300">
+          <i data-lucide="smile" class="w-8 h-8 text-nord-accent mb-4"></i>
+          <h3 class="font-serif text-lg font-semibold mb-2">Nordic Hospitality</h3>
+          <p class="text-sm text-nord-slate dark:text-nord-lightBg/70 leading-relaxed">
+            More than service—we practice "Hygge". A welcoming warmth that honors quiet spaces, clean design, and relaxed conversations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Coffee Recommendation Quiz -->
+  <section id="quiz" class="py-24 bg-nord-cream/40 dark:bg-nord-slate/10 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">Interactive Matchmaker</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2">Find Your Scandinavian Blend</h2>
+        <p class="text-nord-slate dark:text-nord-lightBg/80 text-sm mt-3">Answer three simple questions to find your perfect flavor match.</p>
+      </div>
+
+      <!-- Quiz Box Container -->
+      <div class="bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-8 rounded-sm shadow-xl min-h-[350px] flex flex-col justify-between transition-all duration-500">
+        
+        <!-- Step Indicator -->
+        <div class="flex justify-between items-center text-xs tracking-widest uppercase font-semibold text-nord-slate/50 dark:text-nord-lightBg/50 mb-6">
+          <span id="quizStepText">Question 1 of 3</span>
+          <div class="flex gap-2">
+            <span class="w-6 h-1 bg-nord-accent rounded-full transition-all" id="barStep1"></span>
+            <span class="w-6 h-1 bg-nord-charcoal/10 dark:bg-nord-lightBg/10 rounded-full transition-all" id="barStep2"></span>
+            <span class="w-6 h-1 bg-nord-charcoal/10 dark:bg-nord-lightBg/10 rounded-full transition-all" id="barStep3"></span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quizQuestionBody" class="my-auto">
+          <!-- Dynamically Loaded Question -->
+          <h3 class="font-serif text-xl font-semibold mb-6">How do you prefer the body and acidity of your coffee?</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button class="quiz-option text-left px-5 py-4 border border-nord-charcoal/10 hover:border-nord-accent dark:border-nord-slate/30 dark:hover:border-nord-accent rounded transition text-sm flex justify-between items-center" data-val="light">
+              <span>Light, crisp and tea-like acidity</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-nord-accent opacity-0 transition-opacity"></i>
+            </button>
+            <button class="quiz-option text-left px-5 py-4 border border-nord-charcoal/10 hover:border-nord-accent dark:border-nord-slate/30 dark:hover:border-nord-accent rounded transition text-sm flex justify-between items-center" data-val="medium">
+              <span>Balanced, sweet and complex</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-nord-accent opacity-0 transition-opacity"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center border-t border-nord-charcoal/10 dark:border-nord-slate/30 pt-6 mt-8">
+          <button id="quizPrevBtn" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-nord-slate hover:text-nord-charcoal dark:hover:text-white transition disabled:opacity-30" disabled>
+            <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-1"></i> Back
+          </button>
+          <span class="text-xs text-nord-slate/50 italic dark:text-nord-lightBg/40">Select option to proceed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cafe Menu Section -->
+  <section id="menu" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Title & Search -->
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">Crafted Daily</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-semibold mt-2">The Nord Menu</h2>
+        </div>
+        
+        <!-- Live Search Bar -->
+        <div class="relative w-full lg:w-80">
+          <input type="text" id="menuSearch" placeholder="Search menu items..." class="w-full pl-10 pr-4 py-3 bg-white dark:bg-nord-charcoal border border-nord-charcoal/10 dark:border-nord-slate/30 focus:border-nord-accent focus:outline-none text-xs rounded transition uppercase tracking-wider font-semibold">
+          <i data-lucide="search" class="w-4 h-4 text-nord-slate absolute left-3.5 top-3.5"></i>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-3 border-b border-nord-charcoal/10 dark:border-nord-slate/30 pb-6 mb-12">
+        <button class="menu-tab active px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition" data-cat="all">Show All</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition text-nord-slate hover:text-nord-charcoal dark:text-nord-lightBg/60 dark:hover:text-white" data-cat="coffee">Featured Coffee</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition text-nord-slate hover:text-nord-charcoal dark:text-nord-lightBg/60 dark:hover:text-white" data-cat="breakfast">Breakfast</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition text-nord-slate hover:text-nord-charcoal dark:text-nord-lightBg/60 dark:hover:text-white" data-cat="lunch">Lunch</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition text-nord-slate hover:text-nord-charcoal dark:text-nord-lightBg/60 dark:hover:text-white" data-cat="desserts">Desserts</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition text-nord-slate hover:text-nord-charcoal dark:text-nord-lightBg/60 dark:hover:text-white" data-cat="drinks">Drinks</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+        <!-- Coffee Items -->
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="coffee" data-name="nordic pour over">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">Seasonal Roast</span>
+            <!-- Favorite button -->
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="1">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Nordic Pour Over</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Lightly roasted Ethiopian Heirloom. Crisp citrus profile with jasmine aroma.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$5.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">V60 / Chemex</span>
+          </div>
+        </div>
+
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="coffee" data-name="fika espresso">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">House Blend</span>
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="2">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Fika Espresso</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Smooth blend of Colombian and Rwandan beans. Notes of caramel and red apple.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$4.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">Double Shot</span>
+          </div>
+        </div>
+
+        <!-- Breakfast Items -->
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="breakfast" data-name="smorrebrod salmon rye">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">Signature</span>
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="3">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Smørrebrød Salmon</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Traditional open-face rye bread. Cured salmon, cream cheese, fresh dill, radish.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$12.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">Organic Rye</span>
+          </div>
+        </div>
+
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="breakfast" data-name="cardamom bun cardemummabullar">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">Fresh Baked</span>
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="4">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Kardemummabullar</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Classic Swedish cardamom bun braided and baked golden with pearl sugar.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$4.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">Fresh Daily</span>
+          </div>
+        </div>
+
+        <!-- Lunch Items -->
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="lunch" data-name="nordic chicken bowl salad">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">Superfood</span>
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="5">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Nordic Chicken Bowl</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Smoked breast, organic quinoa, wild pickled berries, baby kale, vinaigrette.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$14.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">High Protein</span>
+          </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="desserts" data-name="cloudberry tart">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">Rare Treat</span>
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="6">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Cloudberry Tartlet</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Delicate pastry shell filled with native Nordic cloudberry preserve and vanilla cream.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$7.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">Handcrafted</span>
+          </div>
+        </div>
+
+        <!-- Drinks -->
+        <div class="menu-card bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="drinks" data-name="elderflower tonic cold brew">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-nord-cream dark:bg-nord-slate/30 text-nord-charcoal dark:text-nord-lightBg px-2.5 py-1 rounded font-semibold">Sparkling</span>
+            <button class="fav-heart-btn p-1 text-nord-slate/40 hover:text-nord-accent dark:text-nord-lightBg/40 dark:hover:text-nord-accent transition" data-id="7">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-semibold group-hover:text-nord-accent transition duration-300">Elderflower Cold Brew</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2 mb-4">Cold brew concentrate topped with premium elderflower tonic and lemon rind.</p>
+          <div class="flex justify-between items-center border-t border-nord-charcoal/5 dark:border-nord-slate/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$6.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-nord-slate/50 dark:text-nord-lightBg/40">Highly Refreshing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Image Gallery (Lightbox Zoom) -->
+  <section class="py-24 bg-nord-cream/30 dark:bg-nord-slate/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">The Atmosphere</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2">Visual Quietness</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="galleryGrid">
+        <div class="aspect-square overflow-hidden bg-nord-cream rounded-sm cursor-zoom-in relative group">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Minimal Coffee Prep" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-500" loading="lazy">
+          <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-6 h-6"></i>
+          </div>
+        </div>
+        <div class="aspect-square overflow-hidden bg-nord-cream rounded-sm cursor-zoom-in relative group">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Pour Over Kettle" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-500" loading="lazy">
+          <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-6 h-6"></i>
+          </div>
+        </div>
+        <div class="aspect-square overflow-hidden bg-nord-cream rounded-sm cursor-zoom-in relative group">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Espresso Bar" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-500" loading="lazy">
+          <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-6 h-6"></i>
+          </div>
+        </div>
+        <div class="aspect-square overflow-hidden bg-nord-cream rounded-sm cursor-zoom-in relative group">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Coffee Table Chat" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-500" loading="lazy">
+          <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+            <i data-lucide="zoom-in" class="text-white w-6 h-6"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-6">
+    <button id="closeLightbox" class="absolute top-6 right-6 text-white hover:text-nord-accent transition"><i data-lucide="x" class="w-8 h-8"></i></button>
+    <img id="lightboxImg" src="" alt="Zoomed view" class="max-w-full max-h-[85vh] object-contain rounded shadow-2xl">
+  </div>
+
+  <!-- Reviews / Testimonials Carousel -->
+  <section class="py-24 md:py-32 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">Journal Entries</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2">What Guests Say</h2>
+      </div>
+
+      <!-- Testimonial Slider -->
+      <div class="relative">
+        <div class="flex transition-transform duration-500 ease-in-out" id="carouselTrack" style="transform: translateX(0%);">
+          <!-- Slide 1 -->
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-xl md:text-2xl italic leading-relaxed text-nord-slate dark:text-nord-lightBg/90">
+              "Nord Brew is a minimalists dream. The pour-overs are treated like fine wine, showcasing tasting notes I didn't know coffee could possess."
+            </p>
+            <h4 class="font-semibold text-xs uppercase tracking-widest mt-6">Lars Jørgensen</h4>
+            <p class="text-[10px] text-nord-accent font-semibold uppercase mt-1">Copenhagen Food Critic</p>
+          </div>
+          <!-- Slide 2 -->
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-xl md:text-2xl italic leading-relaxed text-nord-slate dark:text-nord-lightBg/90">
+              "A sanctuary of quiet in a busy city. The cardamom buns are divine, and the light wood aesthetic instantly lowers my heart rate."
+            </p>
+            <h4 class="font-semibold text-xs uppercase tracking-widest mt-6">Sofia Lindquist</h4>
+            <p class="text-[10px] text-nord-accent font-semibold uppercase mt-1">Freelance Designer</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center gap-4 mt-12">
+          <button id="prevReviewBtn" class="p-2 border border-nord-charcoal/10 hover:border-nord-accent dark:border-nord-slate/30 rounded-full transition"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button id="nextReviewBtn" class="p-2 border border-nord-charcoal/10 hover:border-nord-accent dark:border-nord-slate/30 rounded-full transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Calendar & FAQ -->
+  <section id="events" class="py-24 bg-nord-cream/40 dark:bg-nord-slate/10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Event Calendar (Left) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">Gatherings</span>
+        <h2 class="font-serif text-3xl font-semibold mt-2 mb-8">Hygge Events</h2>
+        
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-6 pb-6 border-b border-nord-charcoal/10 dark:border-nord-slate/20">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-semibold">12</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-nord-accent">Jul</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-semibold text-base">Brewing Masterclass: V60 Fundamentals</h4>
+              <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 mt-1">Join head roaster Freja to learn standard ratios, temperature control, and pouring mechanics.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-nord-accent/15 text-nord-accentDark px-2 py-0.5 rounded font-semibold mt-2 inline-block">10:00 - 12:00 • $45</span>
+            </div>
+          </div>
+
+          <div class="flex gap-6 pb-6 border-b border-nord-charcoal/10 dark:border-nord-slate/20">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-semibold">24</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-nord-accent">Jul</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-semibold text-base">Acoustic Friday: Jazz & Candlelight</h4>
+              <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 mt-1">A slow evening of soft acoustic jazz, craft coffees, and seasonal botanical cocktails.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-nord-accent/15 text-nord-accentDark px-2 py-0.5 rounded font-semibold mt-2 inline-block">19:00 - 22:00 • Free Entry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion (Right) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">Got Questions?</span>
+        <h2 class="font-serif text-3xl font-semibold mt-2 mb-8">Frequently Answered</h2>
+        
+        <div class="flex flex-col gap-4">
+          <!-- Accordion 1 -->
+          <div class="border-b border-nord-charcoal/10 dark:border-nord-slate/20 pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-semibold text-sm hover:text-nord-accent transition">
+              <span>What makes Scandinavian roasting different?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-nord-accent transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 mt-2 leading-relaxed">
+                Scandinavian roasting is typically a light roast style. Instead of roasting to dark oils, we stop early to let the coffee's original floral, tea-like, and berry acidity shine.
+              </p>
+            </div>
+          </div>
+          <!-- Accordion 2 -->
+          <div class="border-b border-nord-charcoal/10 dark:border-nord-slate/20 pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-semibold text-sm hover:text-nord-accent transition">
+              <span>Do you offer dairy alternatives?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-nord-accent transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 mt-2 leading-relaxed">
+                Yes, we offer premium Swedish oat milk and organic almond milk at no extra charge. We believe plant-based milk should be accessible to all.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal/Blog Section -->
+  <section id="blog" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent">The Nord Journal</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2">Articles & Musings</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Post 1 -->
+        <article class="bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 rounded-sm overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-nord-cream">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="Cupping specialty coffee" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-nord-accent">Brew Guides • 5 Min Read</span>
+            <h3 class="font-serif text-base font-semibold mt-2 group-hover:text-nord-accent transition"><a href="#">A Guide to Home Cupping Methods</a></h3>
+            <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2">Learn the industry standard cupping method to sample and score coffees right on your kitchen counter.</p>
+          </div>
+        </article>
+        <!-- Post 2 -->
+        <article class="bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 rounded-sm overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-nord-cream">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80" alt="Green coffee beans" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-nord-accent">Sourcing • 8 Min Read</span>
+            <h3 class="font-serif text-base font-semibold mt-2 group-hover:text-nord-accent transition"><a href="#">Sourcing Clean: Behind the Micro-Lot</a></h3>
+            <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2">We visit the high-altitude hills of Sidama, Ethiopia, to meet the farming cooperative behind our seasonal beans.</p>
+          </div>
+        </article>
+        <!-- Post 3 -->
+        <article class="bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 rounded-sm overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-nord-cream">
+            <img src="https://images.unsplash.com/photo-1517256064527-09c53b2d0bc6?auto=format&fit=crop&w=500&q=80" alt="Cardamom bun baking" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-nord-accent">Recipes • 6 Min Read</span>
+            <h3 class="font-serif text-base font-semibold mt-2 group-hover:text-nord-accent transition"><a href="#">Braiding the Perfect Kardemummabullar</a></h3>
+            <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mt-2">Our head baker Freja reveals the secrets behind yeast hydration and cardamon ratios for pillowy buns.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section (Form with validation) -->
+  <section id="reservation" class="py-24 bg-nord-cream/40 dark:bg-nord-slate/10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Copy -->
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent mb-4">Table Reservations</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-semibold mb-6">Enjoy a Slow Afternoon</h2>
+        <p class="text-nord-slate dark:text-nord-lightBg/80 leading-relaxed text-sm mb-6">
+          We set aside 40% of our tables for advanced online bookings, reserving the rest for walk-ins. Ideal for quiet reading, remote work, or weekend catch-ups.
+        </p>
+        
+        <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider">
+          <span class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-nord-accent"></i> Instant Booking</span>
+          <span class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-nord-accent"></i> Free Cancellations</span>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="lg:col-span-7 bg-white dark:bg-nord-charcoal p-8 border border-nord-charcoal/5 dark:border-nord-slate/20 rounded-sm shadow-xl relative">
+        <!-- Success Confirmation Screen -->
+        <div id="bookingSuccess" class="absolute inset-0 bg-white dark:bg-nord-charcoal z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-16 h-16 bg-nord-accent/20 rounded-full flex items-center justify-center text-nord-accent mb-6 animate-bounce">
+            <i data-lucide="check-circle" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Reservation Confirmed</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 text-center max-w-sm leading-relaxed mb-6">A confirmation email has been sent to your inbox. We look forward to hosting you!</p>
+          <button id="bookingResetBtn" class="px-6 py-2.5 bg-nord-charcoal text-white dark:bg-nord-lightBg dark:text-nord-darkBg text-xs font-semibold uppercase tracking-widest transition rounded">Book another table</button>
+        </div>
+
+        <form id="reservationForm" class="flex flex-col gap-6" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Full Name -->
+            <div class="flex flex-col">
+              <label for="resName" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Full Name</label>
+              <input type="text" id="resName" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <!-- Email Address -->
+            <div class="flex flex-col">
+              <label for="resEmail" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Email Address</label>
+              <input type="email" id="resEmail" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Date -->
+            <div class="flex flex-col">
+              <label for="resDate" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Select Date</label>
+              <input type="date" id="resDate" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Date is required</span>
+            </div>
+            <!-- Time Slot -->
+            <div class="flex flex-col">
+              <label for="resTime" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Select Time</label>
+              <select id="resTime" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+                <option value="">Choose...</option>
+                <option value="08:00">08:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="16:00">04:00 PM</option>
+              </select>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Select time slot</span>
+            </div>
+            <!-- Guests -->
+            <div class="flex flex-col">
+              <label for="resGuests" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Number of Guests</label>
+              <select id="resGuests" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+                <option value="">Choose...</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Select guest count</span>
+            </div>
+          </div>
+
+          <!-- Submit Button with Ripple Animation -->
+          <button type="submit" class="relative overflow-hidden w-full py-4 bg-nord-charcoal text-white hover:bg-nord-accent dark:bg-nord-lightBg dark:text-nord-darkBg dark:hover:bg-nord-accent transition text-xs font-semibold uppercase tracking-widest rounded mt-4">
+            <span class="relative z-10">Confirm Reservation</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty Program & Gift Card Section -->
+  <section class="py-24 bg-white dark:bg-nord-charcoal">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Loyalty Program -->
+      <div class="p-8 border border-nord-charcoal/5 dark:border-nord-slate/20 rounded bg-nord-cream/20 dark:bg-nord-slate/5 flex flex-col justify-between">
+        <div>
+          <i data-lucide="award" class="w-8 h-8 text-nord-accent mb-4"></i>
+          <h3 class="font-serif text-xl font-semibold mb-2">Fika Loyalty Club</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mb-6">Receive digital stamps on every organic espresso or specialty pour-over. Every 8th cup is on the house.</p>
+        </div>
+        
+        <!-- Interactive points simulator -->
+        <div class="bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/30 p-5 rounded flex justify-between items-center">
+          <div class="flex gap-2" id="loyaltyStamps">
+            <span class="w-6 h-6 rounded-full border border-nord-accent flex items-center justify-center text-[10px] bg-nord-accent text-white font-bold">1</span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent flex items-center justify-center text-[10px] bg-nord-accent text-white font-bold">2</span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent flex items-center justify-center text-[10px] bg-nord-accent text-white font-bold">3</span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-nord-accent/30 flex items-center justify-center text-[10px]"><i data-lucide="gift" class="w-3 h-3 text-nord-accent"></i></span>
+          </div>
+          <button id="addStampBtn" class="px-4 py-2 border border-nord-charcoal/10 hover:border-nord-accent text-[9px] uppercase font-bold tracking-wider rounded transition">Mock Stamp</button>
+        </div>
+      </div>
+
+      <!-- Gift Cards -->
+      <div class="p-8 border border-nord-charcoal/5 dark:border-nord-slate/20 rounded bg-nord-cream/20 dark:bg-nord-slate/5 flex flex-col justify-between">
+        <div>
+          <i data-lucide="gift" class="w-8 h-8 text-nord-accent mb-4"></i>
+          <h3 class="font-serif text-xl font-semibold mb-2">Nord Gift Vouchers</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 leading-relaxed mb-6">Gift the gift of Hygge. Send a beautifully minimal digital voucher to friends or family instantly.</p>
+        </div>
+        
+        <div class="flex gap-3">
+          <button class="gift-val-btn px-4 py-2 bg-white dark:bg-nord-charcoal border border-nord-accent text-[10px] font-mono font-bold rounded">$25</button>
+          <button class="gift-val-btn px-4 py-2 bg-white dark:bg-nord-charcoal border border-nord-charcoal/10 text-[10px] font-mono text-nord-slate rounded">$50</button>
+          <button class="gift-val-btn px-4 py-2 bg-white dark:bg-nord-charcoal border border-nord-charcoal/10 text-[10px] font-mono text-nord-slate rounded">$100</button>
+          <button id="buyGiftBtn" class="ml-auto px-5 py-2 bg-nord-charcoal text-white dark:bg-nord-lightBg dark:text-nord-darkBg text-[10px] uppercase font-bold tracking-wider rounded hover:bg-nord-accent transition">Purchase</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers Section -->
+  <section id="careers" class="py-24 scroll-mt-20 bg-nord-cream/40 dark:bg-nord-slate/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent mb-4">Join Nord Brew</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-6">Craft Your Passion</h2>
+        <p class="text-nord-slate dark:text-nord-lightBg/80 leading-relaxed text-sm mb-6">
+          We are always looking for detail-oriented baristas, organic bakers, and welcoming hosts who are passionate about slow hospitality and coffee.
+        </p>
+        <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-nord-slate/60 dark:text-nord-lightBg/40">
+          <span>Full-time & Part-time roles available</span>
+        </div>
+      </div>
+
+      <!-- Job List -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="p-6 bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 rounded flex justify-between items-center group hover:border-nord-accent transition-colors duration-300">
+          <div>
+            <h4 class="font-serif font-semibold text-base">Specialty Barista</h4>
+            <p class="text-xs text-nord-slate dark:text-nord-lightBg/60 mt-1">Copenhagen • Full-Time</p>
+          </div>
+          <a href="#contact" class="px-4 py-2 border border-nord-charcoal/10 group-hover:border-nord-accent text-[10px] uppercase font-semibold tracking-wider rounded transition">Apply</a>
+        </div>
+        <div class="p-6 bg-white dark:bg-nord-charcoal border border-nord-charcoal/5 dark:border-nord-slate/20 rounded flex justify-between items-center group hover:border-nord-accent transition-colors duration-300">
+          <div>
+            <h4 class="font-serif font-semibold text-base">Pastry Baker</h4>
+            <p class="text-xs text-nord-slate dark:text-nord-lightBg/60 mt-1">Copenhagen • Part-Time</p>
+          </div>
+          <a href="#contact" class="px-4 py-2 border border-nord-charcoal/10 group-hover:border-nord-accent text-[10px] uppercase font-semibold tracking-wider rounded transition">Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Location (Google Maps Placeholder & Form validation) -->
+  <section id="contact" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Contact Info & Styled Maps Placeholder -->
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-nord-accent mb-4">Location</span>
+          <h2 class="font-serif text-3xl font-semibold mb-6">Find Our Space</h2>
+          
+          <div class="flex flex-col gap-4 text-sm mb-8 text-nord-slate dark:text-nord-lightBg/80">
+            <p class="flex items-start gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-nord-accent shrink-0 mt-0.5"></i> Nørrebrogade 45, 2200 København, Denmark</p>
+            <p class="flex items-start gap-3"><i data-lucide="phone" class="w-4 h-4 text-nord-accent shrink-0 mt-0.5"></i> +45 88 88 88 88</p>
+            <p class="flex items-start gap-3"><i data-lucide="mail" class="w-4 h-4 text-nord-accent shrink-0 mt-0.5"></i> hej@nordbrew.dk</p>
+            <p class="flex items-start gap-3"><i data-lucide="clock" class="w-4 h-4 text-nord-accent shrink-0 mt-0.5"></i> Daily: 07:30 - 18:00</p>
+          </div>
+        </div>
+
+        <!-- Google Maps Styled Visualizer -->
+        <div class="w-full aspect-[16/10] bg-nord-cream dark:bg-nord-slate/10 rounded-sm border border-nord-charcoal/5 dark:border-nord-slate/30 flex items-center justify-center relative overflow-hidden group shadow-md">
+          <!-- Styled Map Placeholder Graphic -->
+          <div class="absolute inset-0 bg-[radial-gradient(#8CA194_1px,transparent_1px)] dark:bg-[radial-gradient(#4E5351_1px,transparent_1px)] [background-size:16px_16px] opacity-40"></div>
+          
+          <!-- Map routes representation -->
+          <svg class="absolute inset-0 w-full h-full stroke-nord-charcoal/10 dark:stroke-nord-lightBg/5" viewBox="0 0 200 100" fill="none">
+            <path d="M-10,20 L210,80" stroke-width="4" />
+            <path d="M50,-10 L70,110" stroke-width="2" />
+            <path d="M150,-10 L120,110" stroke-width="3" stroke-dasharray="2 2" />
+          </svg>
+
+          <!-- Pin -->
+          <div class="relative z-10 flex flex-col items-center group-hover:scale-110 transition duration-300">
+            <div class="w-8 h-8 bg-nord-accent text-white rounded-full flex items-center justify-center shadow-lg"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+            <span class="text-[9px] uppercase tracking-widest font-bold bg-white dark:bg-nord-charcoal px-2 py-0.5 rounded shadow mt-2 border border-nord-charcoal/5 dark:border-nord-slate/30">NORD BREW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Message Form -->
+      <div class="lg:col-span-7 bg-white dark:bg-nord-charcoal p-8 border border-nord-charcoal/5 dark:border-nord-slate/20 rounded-sm shadow-xl relative flex flex-col justify-between">
+        
+        <div id="contactSuccess" class="absolute inset-0 bg-white dark:bg-nord-charcoal z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-12 h-12 bg-nord-accent/20 text-nord-accent rounded-full flex items-center justify-center mb-4"><i data-lucide="send" class="w-5 h-5"></i></div>
+          <h3 class="font-serif text-xl font-semibold mb-2">Message Sent</h3>
+          <p class="text-xs text-nord-slate dark:text-nord-lightBg/70 text-center max-w-xs leading-relaxed">Thank you. We respond to all correspondence within 24 hours.</p>
+        </div>
+
+        <form id="contactForm" class="flex flex-col gap-6" novalidate>
+          <h3 class="font-serif text-xl font-semibold border-b border-nord-charcoal/5 dark:border-nord-slate/20 pb-4 mb-2">Send Us a Message</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="contactName" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Your Name</label>
+              <input type="text" id="contactName" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="contactEmail" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Your Email</label>
+              <input type="email" id="contactEmail" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="contactMsg" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Your Message</label>
+            <textarea id="contactMsg" rows="5" class="border border-nord-charcoal/10 dark:border-nord-slate/30 bg-nord-lightBg/20 focus:border-nord-accent focus:outline-none p-3 text-xs rounded transition resize-none" required></textarea>
+            <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Message cannot be empty</span>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-nord-charcoal text-white hover:bg-nord-accent dark:bg-nord-lightBg dark:text-nord-darkBg dark:hover:bg-nord-accent transition text-xs font-semibold uppercase tracking-widest rounded mt-2">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-nord-charcoal text-nord-lightBg py-16 dark:border-t dark:border-nord-slate/30">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-nord-lightBg/15 pb-12">
+      <!-- About -->
+      <div>
+        <h4 class="font-serif text-lg tracking-widest mb-4">NORD BREW</h4>
+        <p class="text-xs text-nord-lightBg/70 leading-relaxed max-w-xs">
+          A minimalist Scandinavian café celebrating clean single-origins, handcrafted pastries, and the calming rituals of coffee.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="text-[10px] uppercase tracking-widest font-bold text-nord-accent mb-4">Explore</h5>
+        <div class="flex flex-col gap-2.5 text-xs text-nord-lightBg/70">
+          <a href="#about" class="hover:text-white transition">Our Story</a>
+          <a href="#menu" class="hover:text-white transition">Cafe Menu</a>
+          <a href="#quiz" class="hover:text-white transition">Recommendation Quiz</a>
+          <a href="#events" class="hover:text-white transition">Hygge Calendar</a>
+          <a href="#careers" class="hover:text-white transition">Work With Us</a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="md:col-span-2">
+        <h5 class="text-[10px] uppercase tracking-widest font-bold text-nord-accent mb-4">Nord Journal</h5>
+        <p class="text-xs text-nord-lightBg/70 leading-relaxed mb-4 max-w-sm">Sign up for roasting insights, brewing techniques, and early access to micro-lot drops.</p>
+        
+        <form id="newsletterForm" class="flex max-w-sm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Your Email" class="w-full bg-white/10 border border-white/10 focus:border-nord-accent focus:outline-none px-4 text-xs text-white uppercase tracking-wider font-semibold rounded-l">
+          <button type="submit" class="px-6 py-3 bg-nord-accent hover:bg-nord-accentDark text-white text-[10px] uppercase font-bold tracking-wider rounded-r transition">Subscribe</button>
+        </form>
+        <span id="newsSuccess" class="text-[10px] text-nord-accent mt-2 inline-block opacity-0 transition-opacity">Subscribed successfully! Check your inbox.</span>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase tracking-widest font-semibold text-nord-lightBg/50">
+      <p>© 2026 Nord Brew. Crafted for simplicity. All Rights Reserved.</p>
+      <!-- Social Media Handles -->
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition" title="Instagram">@nordbrew.cph</a>
+        <a href="#" class="hover:text-white transition" title="Facebook">/nordbrew.cph</a>
+        <a href="#" class="hover:text-white transition" title="Pinterest">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Utility Controls -->
+  <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-3">
+    <!-- Back To Top Button -->
+    <button id="backToTop" class="w-10 h-10 bg-nord-charcoal text-white dark:bg-nord-lightBg dark:text-nord-darkBg rounded-full flex items-center justify-center shadow-lg transform translate-y-20 scale-0 opacity-0 transition-all duration-300" title="Back To Top">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/4588888888" target="_blank" class="w-12 h-12 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Chat on WhatsApp">
+      <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+    <!-- Floating Call -->
+    <a href="tel:+4588888888" class="w-12 h-12 bg-nord-accent text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Call Us">
+      <i data-lucide="phone" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="app.js"></script>
+</body>
+</html>
